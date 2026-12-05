@@ -103,7 +103,7 @@ function render(){
         art.style.animationDelay = (idx * 40) + "ms";
         art.innerHTML =
             (p.img
-                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=9" alt="' + p.n + '" loading="lazy"></div>'
+                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=10" alt="' + p.n + '" loading="lazy"></div>'
                 : '<div class="icono" aria-hidden="true">' + p.i + '</div>') +
             '<span class="cat">' + nombreCategoria(p.c) + '</span>' +
             '<h3>' + p.n + '</h3>' +
@@ -181,13 +181,14 @@ document.getElementById("form-top").addEventListener("submit", function(e){
 /* ---------- Categorías (tarjetas) ---------- */
 function crearCategorias(){
     var cont = document.getElementById("grid-categorias");
+    cont.innerHTML = "";
     CATEGORIAS.forEach(function(c){
         var total = PRODUCTOS.filter(function(p){ return p.c === c.id; }).length;
         var b = document.createElement("button");
         b.type = "button";
         b.className = "categoria reveal";
         b.setAttribute("aria-label", "Ver " + c.nombre + " (" + total + " productos)");
-        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=9" alt="" loading="lazy"></span>' +
+        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=10" alt="" loading="lazy"></span>' +
             '<span class="cat-nombre"><span aria-hidden="true">' + c.icono + '</span> ' + c.nombre + '</span>' +
             '<small>' + total + ' productos · Ver →</small>';
         b.addEventListener("click", function(){
@@ -208,8 +209,28 @@ document.getElementById("form-contacto").addEventListener("submit", function(e){
     var texto = "Hola, soy " + nombre + ". " +
         (moto ? "Mi moto es: " + moto + ". " : "") +
         "Necesito: " + msg;
+    guardarCotizacion({ nombre: nombre, moto: moto, mensaje: msg });
     window.open(waLink(texto), "_blank", "noopener");
 });
+
+/* ---------- Supabase: guarda cada solicitud en la tabla "cotizaciones" ---------- */
+function guardarCotizacion(datos){
+    var cfg = window.SUPABASE;
+    if (!cfg || !cfg.url || !cfg.key) return;           // sin configurar: no hace nada
+    try {
+        fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/cotizaciones", {
+            method: "POST",
+            keepalive: true,
+            headers: {
+                "apikey": cfg.key,
+                "Authorization": "Bearer " + cfg.key,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(datos)
+        }).catch(function(){ /* si falla, el cliente igual sigue por WhatsApp */ });
+    } catch (err) { /* nada */ }
+}
 
 var waFlot = document.getElementById("wa-flotante");
 waFlot.href = waLink("Hola, quiero información sobre repuestos de moto.");
@@ -366,6 +387,28 @@ function iniciarIntro(){
     if (intento && intento.catch) intento.catch(usarRespaldo);
 }
 
+/* ---------- Supabase: lee los productos de la tabla "productos" ---------- */
+function cargarProductos(){
+    var cfg = window.SUPABASE;
+    if (!cfg || !cfg.url || !cfg.key || !window.fetch) return;
+    fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/productos?select=*&activo=eq.true&order=orden.asc", {
+        headers: { "apikey": cfg.key, "Authorization": "Bearer " + cfg.key }
+    }).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+    }).then(function(filas){
+        if (!filas || !filas.length) return;
+        PRODUCTOS = filas.map(function(f){
+            var p = { n: f.nombre, c: f.categoria, i: f.icono || "", img: f.imagen, d: f.descripcion || "", k: f.palabras || "" };
+            if (f.foto_plena) p.full = true;
+            if (f.foto_entera) p.fit = "entera";
+            return p;
+        });
+        crearCategorias();
+        render();
+    }).catch(function(){ /* si falla, se queda el catálogo local */ });
+}
+
 /* ---------- Arranque ---------- */
 crearFiltros();
 crearCategorias();
@@ -373,3 +416,4 @@ render();
 activarReveal();
 marcarActivo();
 iniciarIntro();
+cargarProductos();
