@@ -103,7 +103,7 @@ function render(){
         art.style.animationDelay = (idx * 40) + "ms";
         art.innerHTML =
             (p.img
-                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=12" alt="' + p.n + '" loading="lazy"></div>'
+                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=13" alt="' + p.n + '" loading="lazy"></div>'
                 : '<div class="icono" aria-hidden="true">' + p.i + '</div>') +
             '<span class="cat">' + nombreCategoria(p.c) + '</span>' +
             '<h3>' + p.n + '</h3>' +
@@ -179,16 +179,16 @@ document.getElementById("form-top").addEventListener("submit", function(e){
 });
 
 /* ---------- Categorías (tarjetas) ---------- */
-function crearCategorias(){
+function crearCategorias(sinAnimar){
     var cont = document.getElementById("grid-categorias");
     cont.innerHTML = "";
     CATEGORIAS.forEach(function(c){
         var total = PRODUCTOS.filter(function(p){ return p.c === c.id; }).length;
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "categoria reveal";
+        b.className = "categoria" + (sinAnimar ? " visible" : " reveal");
         b.setAttribute("aria-label", "Ver " + c.nombre + " (" + total + " productos)");
-        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=12" alt="" loading="lazy"></span>' +
+        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=13" alt="" loading="lazy"></span>' +
             '<span class="cat-nombre"><span aria-hidden="true">' + c.icono + '</span> ' + c.nombre + '</span>' +
             '<small>' + total + ' productos · Ver →</small>';
         b.addEventListener("click", function(){
@@ -404,7 +404,7 @@ function cargarProductos(){
             if (f.foto_entera) p.fit = "entera";
             return p;
         });
-        crearCategorias();
+        crearCategorias(true);
         render();
     }).catch(function(){ /* si falla, se queda el catálogo local */ });
 }
