@@ -30,20 +30,20 @@ var PRODUCTOS = [
     { n: "Cables y manguera de freno", c: "frenos", i: "〰️", img: "imagenes/cables-freno.jpg", full: true, d: "Cables de freno, clutch y acelerador.", k: "guaya cable clutch" },
 
     { n: "Kit de arrastre", c: "transmision", i: "⛓️", img: "imagenes/kit-arrastre.jpg", d: "Cadena, piñón y catalina en un solo kit.", k: "cadena pinon catalina cadenilla" },
-    { n: "Cadena", c: "transmision", i: "🔗", img: "imagenes/cadena.jpg", d: "Cadenas reforzadas con retenes.", k: "cadenilla arrastre" },
-    { n: "Clutch y embrague", c: "transmision", i: "🧲", img: "imagenes/clutch-embrague.jpg", d: "Discos de clutch, resortes y campana.", k: "embrague croche" },
+    { n: "Cadena", c: "transmision", i: "🔗", img: "imagenes/cadena.jpg", full: true, d: "Cadenas reforzadas con retenes.", k: "cadenilla arrastre" },
+    { n: "Clutch y embrague", c: "transmision", i: "🧲", img: "imagenes/clutch-embrague.jpg", full: true, d: "Discos de clutch, resortes y campana.", k: "embrague croche" },
 
-    { n: "Filtro de aire", c: "motor", i: "🌬️", img: "imagenes/filtro-aire.jpg", d: "Filtros de aire y de aceite.", k: "filtro aceite" },
-    { n: "Bujías", c: "motor", i: "⚡", img: "imagenes/bujias.jpg", d: "Bujías NGK y equivalentes para mejor encendido.", k: "chispa encendido ngk" },
-    { n: "Aceite y lubricantes", c: "motor", i: "🛢️", img: "imagenes/aceite.jpg", d: "Aceites 4T y 2T, minerales y sintéticos.", k: "lubricante aceite 4t 2t" },
-    { n: "Kit de pistón", c: "motor", i: "🔧", img: "imagenes/kit-piston.jpg", d: "Pistón, anillos y empaques.", k: "piston anillos cilindro empaque" },
+    { n: "Filtro de aire", c: "motor", i: "🌬️", img: "imagenes/filtro-aire.jpg", full: true, d: "Filtros de aire y de aceite.", k: "filtro aceite" },
+    { n: "Bujías", c: "motor", i: "⚡", img: "imagenes/bujias.jpg", full: true, d: "Bujías NGK y equivalentes para mejor encendido.", k: "chispa encendido ngk" },
+    { n: "Aceite y lubricantes", c: "motor", i: "🛢️", img: "imagenes/aceite.jpg", full: true, d: "Aceites 4T y 2T, minerales y sintéticos.", k: "lubricante aceite 4t 2t" },
+    { n: "Kit de pistón", c: "motor", i: "🔧", img: "imagenes/kit-piston.jpg", full: true, d: "Pistón, anillos y empaques.", k: "piston anillos cilindro empaque" },
 
-    { n: "Bombillos y faros", c: "electrico", i: "💡", img: "imagenes/bombillos-faros.jpg", d: "Faros LED, bombillos y direccionales.", k: "luz led direccional stop" },
+    { n: "Bombillos y faros", c: "electrico", i: "💡", img: "imagenes/bombillos-faros.jpg", full: true, d: "Faros LED, bombillos y direccionales.", k: "luz led direccional stop" },
     { n: "Batería", c: "electrico", i: "🔋", img: "imagenes/bateria.jpg", d: "Baterías selladas con garantía.", k: "bateria arranque" },
     { n: "Regulador y CDI", c: "electrico", i: "📟", img: "imagenes/regulador-cdi.jpg", d: "Reguladores, CDI y bobinas.", k: "regulador cdi bobina electrico" },
 
     { n: "Cascos", c: "proteccion", i: "⛑️", img: "imagenes/cascos.jpg", full: true, d: "Integrales, abatibles y abiertos certificados.", k: "casco proteccion cabeza" },
-    { n: "Guantes y chaquetas", c: "proteccion", i: "🧤", img: "imagenes/guantes-chaquetas.jpg", d: "Protección para cada recorrido.", k: "guante chaqueta airbag" },
+    { n: "Guantes y chaquetas", c: "proteccion", i: "🧤", img: "imagenes/guantes-chaquetas.jpg", full: true, d: "Protección para cada recorrido.", k: "guante chaqueta airbag" },
     { n: "Rodilleras y coderas", c: "proteccion", i: "🛡️", img: "imagenes/rodillera-codera.jpg", d: "Protecciones articuladas para ruta.", k: "rodillera codera armadura" },
 
     { n: "Espejos", c: "accesorios", i: "🪞", img: "imagenes/espejos.jpg", d: "Espejos universales y originales.", k: "retrovisor" },
@@ -103,7 +103,7 @@ function render(){
         art.style.animationDelay = (idx * 40) + "ms";
         art.innerHTML =
             (p.img
-                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=10" alt="' + p.n + '" loading="lazy"></div>'
+                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=11" alt="' + p.n + '" loading="lazy"></div>'
                 : '<div class="icono" aria-hidden="true">' + p.i + '</div>') +
             '<span class="cat">' + nombreCategoria(p.c) + '</span>' +
             '<h3>' + p.n + '</h3>' +
@@ -188,7 +188,7 @@ function crearCategorias(){
         b.type = "button";
         b.className = "categoria reveal";
         b.setAttribute("aria-label", "Ver " + c.nombre + " (" + total + " productos)");
-        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=10" alt="" loading="lazy"></span>' +
+        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=11" alt="" loading="lazy"></span>' +
             '<span class="cat-nombre"><span aria-hidden="true">' + c.icono + '</span> ' + c.nombre + '</span>' +
             '<small>' + total + ' productos · Ver →</small>';
         b.addEventListener("click", function(){
