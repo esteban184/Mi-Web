@@ -44,12 +44,12 @@ var PRODUCTOS = [
 
     { n: "Cascos", c: "proteccion", i: "⛑️", img: "imagenes/cascos.jpg", full: true, d: "Integrales, abatibles y abiertos certificados.", k: "casco proteccion cabeza" },
     { n: "Guantes y chaquetas", c: "proteccion", i: "🧤", img: "imagenes/guantes-chaquetas.jpg", full: true, d: "Protección para cada recorrido.", k: "guante chaqueta airbag" },
-    { n: "Rodilleras y coderas", c: "proteccion", i: "🛡️", img: "imagenes/rodillera-codera.jpg", d: "Protecciones articuladas para ruta.", k: "rodillera codera armadura" },
+    { n: "Rodilleras y coderas", c: "proteccion", i: "🛡️", img: "imagenes/rodillera-codera.jpg", full: true, d: "Protecciones articuladas para ruta.", k: "rodillera codera armadura" },
 
-    { n: "Espejos", c: "accesorios", i: "🪞", img: "imagenes/espejos.jpg", d: "Espejos universales y originales.", k: "retrovisor" },
-    { n: "Maletas y parrillas", c: "accesorios", i: "🧳", img: "imagenes/maletas-parrillas.jpg", d: "Baúles, maletas y parrillas.", k: "baul equipaje parrilla" },
-    { n: "Candados y alarmas", c: "accesorios", i: "🔐", img: "imagenes/candados-alarmas.jpg", d: "Seguridad para tu moto.", k: "seguridad candado alarma" },
-    { n: "Manubrios y manijas", c: "accesorios", i: "🎚️", img: "imagenes/manubrios-manijas.jpg", d: "Manubrios, manijas y puños.", k: "manillar manija puno" }
+    { n: "Espejos", c: "accesorios", i: "🪞", img: "imagenes/espejos.jpg", full: true, d: "Espejos universales y originales.", k: "retrovisor" },
+    { n: "Maletas y parrillas", c: "accesorios", i: "🧳", img: "imagenes/maletas-parrillas.jpg", full: true, d: "Baúles, maletas y parrillas.", k: "baul equipaje parrilla" },
+    { n: "Candados y alarmas", c: "accesorios", i: "🔐", img: "imagenes/candados-alarmas.jpg", full: true, d: "Seguridad para tu moto.", k: "seguridad candado alarma" },
+    { n: "Manubrios y manijas", c: "accesorios", i: "🎚️", img: "imagenes/manubrios-manijas.jpg", full: true, d: "Manubrios, manijas y puños.", k: "manillar manija puno" }
 ];
 
 /* ---------- Utilidades ---------- */
@@ -103,7 +103,7 @@ function render(){
         art.style.animationDelay = (idx * 40) + "ms";
         art.innerHTML =
             (p.img
-                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=11" alt="' + p.n + '" loading="lazy"></div>'
+                ? '<div class="foto-marco' + (p.full ? ' foto-plena' : '') + (p.fit ? ' foto-entera' : '') + '"><img class="foto" src="' + p.img + '?v=12" alt="' + p.n + '" loading="lazy"></div>'
                 : '<div class="icono" aria-hidden="true">' + p.i + '</div>') +
             '<span class="cat">' + nombreCategoria(p.c) + '</span>' +
             '<h3>' + p.n + '</h3>' +
@@ -188,7 +188,7 @@ function crearCategorias(){
         b.type = "button";
         b.className = "categoria reveal";
         b.setAttribute("aria-label", "Ver " + c.nombre + " (" + total + " productos)");
-        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=11" alt="" loading="lazy"></span>' +
+        b.innerHTML = '<span class="cat-foto"><img src="' + c.img + '?v=12" alt="" loading="lazy"></span>' +
             '<span class="cat-nombre"><span aria-hidden="true">' + c.icono + '</span> ' + c.nombre + '</span>' +
             '<small>' + total + ' productos · Ver →</small>';
         b.addEventListener("click", function(){
